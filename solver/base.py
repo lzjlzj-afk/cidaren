@@ -26,8 +26,11 @@ class BaseSolver(ABC):
 
     source: str = ""  # 答案来源标识，子类覆盖
 
-    submit_fn = _default_submit
-    verify_fn = _default_verify
+    # 注意：类属性若是普通函数，通过 self.xxx 访问会被 Python 绑定成方法，
+    # 导致 self（solver 实例）被当作第一个参数 api 传入。用 staticmethod 保持普通函数语义。
+    # 自学任务由 runner 给实例赋值 instance attribute，不受影响。
+    submit_fn = staticmethod(_default_submit)
+    verify_fn = staticmethod(_default_verify)
 
     # ── 公共管道 ──────────────────────────────
 

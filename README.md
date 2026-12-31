@@ -11,6 +11,13 @@ VocabGo（词达人）微信小程序英语练习自动答题工具。通过提�
 - **响应解密** — 自动识别并解密 VocabGo 的 jv 混淆响应（v1/v2/v3）
 - **自学任务** — 支持自定义课程和难度等级的自学模式
 
+## 本仓库的本地修复
+
+- `solver/base.py`：`submit_fn` / `verify_fn` 改为 `staticmethod`，修复班级任务报 `'Mode00Solver' object has no attribute 'post'`。
+- `api/class_task.py`：`SubmitChoseWord` 移除 `reset_chose_words`，修复“进行中”任务续做/重刷时 `StartAnswer` 返回 `20001 需要选词！` 的问题。
+- 已关闭（`over_status=3`）的任务会返回 `20006 任务已截止`，属于平台限制，无法重刷。
+- 新增 `启动词达人.cmd`：Windows 下双击启动面板并打开 `http://127.0.0.1:8741`。
+
 ## 快速开始
 
 ### 环境要求

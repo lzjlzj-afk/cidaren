@@ -36,11 +36,13 @@ def chose_word_list(api: BaseAPI, task_id: Any) -> Dict[str, Any]:
 
 def submit_chose_word(api: BaseAPI, task_id: Any, word_map: Dict[str, Any]) -> Dict[str, Any]:
     """提交选词: POST /Student/ClassTask/SubmitChoseWord"""
+    # 注意：不要传 reset_chose_words。它会把“进行中”任务的已选词重置掉，
+    # 之后 StartAnswer 会返回 20001「需要选词！」，导致续做/重刷失败。
+    # 已关闭（over_status=3）的任务会返回 20006「任务已截止」，这是平台限制，无法绕过。
     return api.post(f"{_BASE_URL}/Student/ClassTask/SubmitChoseWord", {
         "task_id": task_id,
         "word_map": word_map,
-        "chose_err_item": 1,
-        "reset_chose_words": 1,
+        "chose_err_item": 2,
         "app_type": 1,
     })
 
